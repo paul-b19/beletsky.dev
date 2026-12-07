@@ -1,0 +1,393 @@
+{
+  "locale": "es",
+  "name": "Pavel Beletsky",
+  "headline": "Ingeniero de Software · Seguridad · Electrónica",
+  "tagline": "Conectando el software con el mundo físico.",
+  "location": "Nueva York, EE. UU.",
+  "experienceLabel": "Más de 15 años de experiencia combinada",
+  "summary": "Ingeniero en electrónica (Máster en Ingeniería, Electrónica Médica) con más de 15 años de experiencia combinada en servicio técnico de campo, sistemas de seguridad física y desarrollo de software. Combino la ingeniería práctica y el diagnóstico de TI y redes con el desarrollo back-end, la integración de API y la automatización. Mi experiencia incluye migraciones de sistemas complejos, optimización del rendimiento, diagnóstico remoto y mentoría técnica.",
+  "contact": {
+    "email": "pavel.beletsky@gmail.com",
+    "github": "https://github.com/paul-b19",
+    "linkedin": "https://www.linkedin.com/in/pavel-beletsky"
+  },
+  "experience": [
+    {
+      "id": "nyss",
+      "company": "New York Security Solutions",
+      "start": "2025-01",
+      "end": null,
+      "location": "Nueva York, NY",
+      "url": "https://nyss.us",
+      "role": "Ingeniero en Sistemas de Seguridad (Servicio Técnico de Campo)",
+      "kind": "employment",
+      "achievements": [
+        "Realicé la instalación, configuración, puesta en marcha, diagnóstico y reparación de sistemas de control de acceso, CCTV, intrusión/coacción e intercomunicadores para hospitales e instituciones de Nueva York.",
+        "Lideré la migración del control de acceso de un hospital de Wiegand a OSDP V2, coordinando actualizaciones de hardware y software.",
+        "Actualicé sistemas CCTV analógicos a cámaras IP y NVR, incluida la infraestructura de red y PoE.",
+        "Integré sistemas de control de acceso, intercomunicadores, Honeywell Vista y sistemas de coacción.",
+        "Administré WIN-PAK y LynxGuide, configuré paneles y lectoras, y realicé diagnósticos remotos y capacitación técnica."
+      ]
+    },
+    {
+      "id": "front-row",
+      "company": "Front Row Group",
+      "start": "2024-07",
+      "end": "2024-12",
+      "location": "Hamburgo, Alemania (Remoto)",
+      "url": "https://frontrowgroup.de",
+      "role": "Ingeniero de Desarrollo de Software",
+      "kind": "employment",
+      "achievements": [
+        "Optimicé consultas e ingesta masiva de datos, reduciendo un 30 % el tiempo de procesamiento de importaciones y actualizaciones.",
+        "Resolví cuatro errores críticos en tareas programadas, ahorrando cinco horas de mantenimiento al mes.",
+        "Añadí tres roles al sistema de permisos, mejorando la claridad para más de 30 usuarios.",
+        "Automaticé tareas de carga retrospectiva de datos y VACUUM FULL, reduciendo el esfuerzo manual un 50 %."
+      ]
+    },
+    {
+      "id": "skilljar",
+      "company": "Skilljar Inc.",
+      "start": "2021-06",
+      "end": "2023-12",
+      "location": "Seattle, WA (Remoto)",
+      "url": "https://skilljar.com",
+      "role": "Desarrollador Full-Stack Python",
+      "kind": "employment",
+      "achievements": [
+        "Desarrollé cuatro funcionalidades y dos integraciones, contribuyendo a nuevos contratos y a un crecimiento del ARR del 12 %.",
+        "Redacté tres diseños técnicos y coordiné proyectos; dos finalizaron antes de lo previsto.",
+        "Refactoricé más de 2.000 líneas de código heredado, reduciendo los tiempos de carga de páginas problemáticas de 15 segundos a menos de uno.",
+        "Aumenté la cobertura de pruebas hasta un 85 % en los repositorios del equipo.",
+        "Participé en guardias 24/7, documenté nueve componentes nuevos y orienté a colegas mediante revisiones de PR y talleres."
+      ]
+    },
+    {
+      "id": "spotter",
+      "company": "Spotter Labs Inc.",
+      "start": "2020-07",
+      "end": "2021-04",
+      "location": "Chicago, IL (Remoto)",
+      "url": "https://joinspotter.com",
+      "role": "Desarrollador Back-End",
+      "kind": "employment",
+      "achievements": [
+        "Colaboré en una plataforma de despacho de camiones con datos en tiempo real de mercado, clima, combustible y peajes.",
+        "Diseñé la arquitectura back-end central y una API GraphQL escalable con suscripciones personalizadas.",
+        "Optimicé operaciones en tiempo real y tareas recurrentes y colaboré mediante programación en pareja."
+      ]
+    },
+    {
+      "id": "flatiron",
+      "company": "Flatiron School",
+      "start": "2019-10",
+      "end": "2020-02",
+      "location": "Nueva York, NY",
+      "url": "https://flatironschool.com",
+      "role": "Desarrollo Web Full-Stack (Programa Intensivo)",
+      "kind": "training",
+      "achievements": [
+        "Desarrollé Postulante, una aplicación cliente de API full-stack, tanto el back-end como el front-end.",
+        "Redacté y presenté artículos técnicos en Medium que recibieron más de 2.000 visualizaciones."
+      ]
+    },
+    {
+      "id": "big-apple",
+      "company": "Big Apple Elevator Services",
+      "start": "2017-06",
+      "end": "2019-09",
+      "location": "Nueva York, NY",
+      "url": null,
+      "role": "Ingeniero de Servicio Técnico de Campo / Diagnóstico",
+      "kind": "employment",
+      "achievements": [
+        "Diseñé e instalé dispositivos de monitoreo de circuitos de seguridad para más de 100 controladores de ascensores, reduciendo los costos de mantenimiento un 20 % en un año.",
+        "Actualicé manuales con el equipo de soporte y capacité a siete mecánicos junior."
+      ]
+    },
+    {
+      "id": "itechart",
+      "company": "iTechArt Group",
+      "start": "2013-12",
+      "end": "2016-01",
+      "location": "Minsk, Bielorrusia",
+      "url": "https://itechart.com",
+      "role": "Ingeniero de QA de Software",
+      "kind": "employment",
+      "achievements": [
+        "Automaticé pruebas de API, ahorrando más de 80 horas de QA manual en más de 200 ejecuciones.",
+        "Introduje pruebas en etapas tempranas, reduciendo el tiempo y los costos de desarrollo un 30 % respecto a las estimaciones iniciales.",
+        "Creé documentación de pruebas con un 90 % de cobertura para facilitar la transferencia de conocimiento."
+      ]
+    },
+    {
+      "id": "nikovila",
+      "company": "JSC Nikovila",
+      "start": "2010-01",
+      "end": "2013-11",
+      "location": "Minsk, Bielorrusia",
+      "url": null,
+      "role": "Ingeniero de Servicio Técnico de Campo",
+      "kind": "employment",
+      "achievements": [
+        "Instalé, diagnostiqué y reparé equipos médicos, incluida la configuración mecánica, eléctrica y de software.",
+        "Diseñé una solución de acceso remoto para equipos de resonancia magnética, reduciendo el tiempo de inactividad y los costos de servicio."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "software",
+      "title": "Ingeniería de software",
+      "groups": [
+        {
+          "id": "backend",
+          "title": "Back-end",
+          "items": [
+            "Python",
+            "Django",
+            "Flask",
+            "FastAPI",
+            "Ruby",
+            "Ruby on Rails",
+            "REST API",
+            "GraphQL",
+            "XML"
+          ]
+        },
+        {
+          "id": "frontend",
+          "title": "Front-end",
+          "items": [
+            "JavaScript",
+            "Vue",
+            "React",
+            "Redux",
+            "HTML",
+            "CSS",
+            "SASS"
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Bases de datos y mensajería",
+          "items": [
+            "PostgreSQL",
+            "MongoDB",
+            "Redis",
+            "Celery",
+            "SQS",
+            "Kafka"
+          ]
+        },
+        {
+          "id": "cloud",
+          "title": "Nube y herramientas",
+          "items": [
+            "AWS",
+            "Azure",
+            "Heroku",
+            "GitHub",
+            "Kibana",
+            "Sentry",
+            "Better Stack",
+            "PyCharm",
+            "VS Code"
+          ]
+        },
+        {
+          "id": "practices",
+          "title": "Prácticas de ingeniería",
+          "items": [
+            "Diseño de sistemas",
+            "Patrones de diseño",
+            "Agile / Scrum",
+            "Jira",
+            "Confluence",
+            "Asana",
+            "Mentoría"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Seguridad electrónica",
+      "groups": [
+        {
+          "id": "access",
+          "title": "Control de acceso",
+          "items": [
+            "Honeywell Pro-Watch",
+            "WIN-PAK",
+            "Salto",
+            "Parabit",
+            "OSDP",
+            "Wiegand",
+            "REX"
+          ]
+        },
+        {
+          "id": "video",
+          "title": "Videovigilancia",
+          "items": [
+            "GeoVision",
+            "Digital Watchdog",
+            "DW Spectrum",
+            "Dahua",
+            "Hikvision",
+            "Axis",
+            "DVR/NVR",
+            "IP-over-coax"
+          ]
+        },
+        {
+          "id": "alarm",
+          "title": "Intrusión y coacción",
+          "items": [
+            "Honeywell Vista",
+            "Lynx / MTSI",
+            "LynxGuide",
+            "HUGs"
+          ]
+        },
+        {
+          "id": "intercom",
+          "title": "Intercomunicadores",
+          "items": [
+            "Aiphone",
+            "Comelit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Redes y TI",
+      "groups": [
+        {
+          "id": "network",
+          "title": "Redes",
+          "items": [
+            "TCP/IP",
+            "DHCP",
+            "PoE",
+            "RS-485",
+            "RS-232"
+          ]
+        },
+        {
+          "id": "systems",
+          "title": "Sistemas y diagnóstico",
+          "items": [
+            "Windows",
+            "Linux",
+            "macOS",
+            "SQL Server",
+            "PowerShell",
+            "Python",
+            "RDP",
+            "TeamViewer",
+            "AnyDesk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "title": "Electrónica y servicio técnico",
+      "groups": [
+        {
+          "id": "service",
+          "title": "Ingeniería de campo",
+          "items": [
+            "Instalación",
+            "Cableado estructurado",
+            "Puesta en marcha",
+            "Diagnóstico de fallas",
+            "Reparación",
+            "Diagnóstico remoto",
+            "Capacitación",
+            "Electrónica médica"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "bsuir",
+      "title": "Máster en Ingeniería — Diseño Asistido por Computadora, Electrónica Médica",
+      "institution": "Universidad Estatal de Informática y Radioelectrónica de Bielorrusia (BSUIR)",
+      "start": "2005-08",
+      "end": "2010-06"
+    },
+    {
+      "id": "flatiron",
+      "title": "Ingeniería de Software — Programa Intensivo Full-Stack",
+      "institution": "Flatiron School",
+      "start": "2019-10",
+      "end": "2020-02"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "google",
+      "year": "2026",
+      "title": "Certificado Profesional de Soporte de TI de Google",
+      "issuer": "Google / Coursera"
+    },
+    {
+      "id": "lynx",
+      "year": "2026",
+      "title": "Curso de Capacitación de Usuario de Lynx Systems",
+      "issuer": "MTSI"
+    },
+    {
+      "id": "parabit",
+      "year": "2025",
+      "title": "Certificación en Control de Acceso (ACS Enterprise, herrajes de puerta y salida)",
+      "issuer": "Parabit Systems"
+    },
+    {
+      "id": "cooper",
+      "year": "2018",
+      "title": "QA de Software: Automatización de Pruebas",
+      "issuer": "Cooper Union"
+    },
+    {
+      "id": "qa-management",
+      "year": "2015",
+      "title": "Curso de Gestión para Ingenieros de QA",
+      "issuer": "iTechArt QA Camp"
+    },
+    {
+      "id": "qa-training",
+      "year": "2014",
+      "title": "Testing de Software y Aseguramiento de la Calidad",
+      "issuer": "iTechArt QA Lab"
+    }
+  ],
+  "languages": [
+    {
+      "id": "ru",
+      "name": "Ruso",
+      "level": "Nativo"
+    },
+    {
+      "id": "be",
+      "name": "Bielorruso",
+      "level": "Nativo"
+    },
+    {
+      "id": "en",
+      "name": "Inglés",
+      "level": "Fluido / Profesional"
+    },
+    {
+      "id": "es",
+      "name": "Español",
+      "level": "Básico (A2)"
+    }
+  ]
+}

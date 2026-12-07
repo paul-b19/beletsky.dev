@@ -1,0 +1,393 @@
+{
+  "locale": "en",
+  "name": "Pavel Beletsky",
+  "headline": "Software · Security · Electronics Engineer",
+  "tagline": "Bridging software and the physical world.",
+  "location": "New York, USA",
+  "experienceLabel": "15+ years of combined experience",
+  "summary": "Electronics engineer (M.Eng., Medical Electronics) with 15+ years of combined experience across field-service engineering, physical security systems and software development. I combine hands-on engineering and IT/network troubleshooting with back-end development, API integration, and automation. My experience includes complex system migrations, performance optimization, remote diagnostics and technical mentoring.",
+  "contact": {
+    "email": "pavel.beletsky@gmail.com",
+    "github": "https://github.com/paul-b19",
+    "linkedin": "https://www.linkedin.com/in/pavel-beletsky"
+  },
+  "experience": [
+    {
+      "id": "nyss",
+      "company": "New York Security Solutions",
+      "start": "2025-01",
+      "end": null,
+      "location": "New York, NY",
+      "url": "https://nyss.us",
+      "role": "Security Systems Engineer (Field Service)",
+      "kind": "employment",
+      "achievements": [
+        "Delivered installation, configuration, commissioning, diagnostics and repair of access control, CCTV, intrusion/duress and intercom systems for NYC hospitals and institutional clients.",
+        "Led a hospital access control migration from Wiegand to OSDP V2, coordinating hardware and software upgrades.",
+        "Upgraded analog CCTV systems to IP cameras and NVRs, including network and PoE infrastructure.",
+        "Integrated access control, intercoms, Honeywell Vista and duress systems.",
+        "Administered WIN-PAK and LynxGuide, configured panels and readers, and provided remote diagnostics and technician training."
+      ]
+    },
+    {
+      "id": "front-row",
+      "company": "Front Row Group",
+      "start": "2024-07",
+      "end": "2024-12",
+      "location": "Hamburg, Germany (Remote)",
+      "url": "https://frontrowgroup.de",
+      "role": "Software Development Engineer",
+      "kind": "employment",
+      "achievements": [
+        "Optimized database queries and bulk ingestion, reducing import and update processing time by 30%.",
+        "Resolved four critical scheduled-task bugs, saving five hours of maintenance per month.",
+        "Added three roles to the permission management system, improving clarity for 30+ users.",
+        "Automated database backfills and full vacuum tasks, reducing manual effort by 50%."
+      ]
+    },
+    {
+      "id": "skilljar",
+      "company": "Skilljar Inc.",
+      "start": "2021-06",
+      "end": "2023-12",
+      "location": "Seattle, WA (Remote)",
+      "url": "https://skilljar.com",
+      "role": "Full-Stack Python Developer",
+      "kind": "employment",
+      "achievements": [
+        "Developed four features and two integrations, contributing to new contracts and 12% ARR growth.",
+        "Authored three technical designs and coordinated projects; two finished ahead of schedule.",
+        "Refactored over 2,000 lines of legacy code, reducing problematic page load times from 15 seconds to under one second.",
+        "Raised test coverage in team-owned codebases to up to 85%.",
+        "Participated in 24/7 on-call, documented nine new components and mentored colleagues through PR reviews and workshops."
+      ]
+    },
+    {
+      "id": "spotter",
+      "company": "Spotter Labs Inc.",
+      "start": "2020-07",
+      "end": "2021-04",
+      "location": "Chicago, IL (Remote)",
+      "url": "https://joinspotter.com",
+      "role": "Back-End Developer",
+      "kind": "employment",
+      "achievements": [
+        "Co-developed a truck dispatching platform using real-time market, weather, fuel and toll data.",
+        "Designed the core back-end architecture and scalable GraphQL API with custom subscriptions.",
+        "Optimized real-time operations and recurring tasks and collaborated through pair programming."
+      ]
+    },
+    {
+      "id": "flatiron",
+      "company": "Flatiron School",
+      "start": "2019-10",
+      "end": "2020-02",
+      "location": "New York, NY",
+      "url": "https://flatironschool.com",
+      "role": "Full-Stack Web Development (Immersive Training)",
+      "kind": "training",
+      "achievements": [
+        "Built Postulante, a full-stack API client, including its back end and front end.",
+        "Wrote and presented technical articles on Medium that received 2,000+ views."
+      ]
+    },
+    {
+      "id": "big-apple",
+      "company": "Big Apple Elevator Services",
+      "start": "2017-06",
+      "end": "2019-09",
+      "location": "New York, NY",
+      "url": null,
+      "role": "Field Service Engineer / Troubleshooter",
+      "kind": "employment",
+      "achievements": [
+        "Designed and installed safety circuit monitoring devices for 100+ legacy elevator controllers, reducing maintenance costs by 20% within one year.",
+        "Updated technical manuals with support staff and trained seven junior mechanics."
+      ]
+    },
+    {
+      "id": "itechart",
+      "company": "iTechArt Group",
+      "start": "2013-12",
+      "end": "2016-01",
+      "location": "Minsk, Belarus",
+      "url": "https://itechart.com",
+      "role": "Software QA Engineer",
+      "kind": "employment",
+      "achievements": [
+        "Automated API tests, saving over 80 hours of manual QA across 200+ runs.",
+        "Introduced early-stage testing, reducing development time and costs by 30% versus initial estimates.",
+        "Created test documentation with 90% coverage to support knowledge transfer."
+      ]
+    },
+    {
+      "id": "nikovila",
+      "company": "JSC Nikovila",
+      "start": "2010-01",
+      "end": "2013-11",
+      "location": "Minsk, Belarus",
+      "url": null,
+      "role": "Field Service Engineer",
+      "kind": "employment",
+      "achievements": [
+        "Installed, diagnosed and repaired medical equipment, including mechanical, electrical and software configuration.",
+        "Designed a remote access solution for MRI systems, reducing downtime and service costs."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "software",
+      "title": "Software engineering",
+      "groups": [
+        {
+          "id": "backend",
+          "title": "Back end",
+          "items": [
+            "Python",
+            "Django",
+            "Flask",
+            "FastAPI",
+            "Ruby",
+            "Ruby on Rails",
+            "REST API",
+            "GraphQL",
+            "XML"
+          ]
+        },
+        {
+          "id": "frontend",
+          "title": "Front end",
+          "items": [
+            "JavaScript",
+            "Vue",
+            "React",
+            "Redux",
+            "HTML",
+            "CSS",
+            "SASS"
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Databases and messaging",
+          "items": [
+            "PostgreSQL",
+            "MongoDB",
+            "Redis",
+            "Celery",
+            "SQS",
+            "Kafka"
+          ]
+        },
+        {
+          "id": "cloud",
+          "title": "Cloud and tooling",
+          "items": [
+            "AWS",
+            "Azure",
+            "Heroku",
+            "GitHub",
+            "Kibana",
+            "Sentry",
+            "Better Stack",
+            "PyCharm",
+            "VS Code"
+          ]
+        },
+        {
+          "id": "practices",
+          "title": "Engineering practices",
+          "items": [
+            "System design",
+            "Design patterns",
+            "Agile / Scrum",
+            "Jira",
+            "Confluence",
+            "Asana",
+            "Mentoring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Electronic security",
+      "groups": [
+        {
+          "id": "access",
+          "title": "Access control",
+          "items": [
+            "Honeywell Pro-Watch",
+            "WIN-PAK",
+            "Salto",
+            "Parabit",
+            "OSDP",
+            "Wiegand",
+            "REX"
+          ]
+        },
+        {
+          "id": "video",
+          "title": "Video surveillance",
+          "items": [
+            "GeoVision",
+            "Digital Watchdog",
+            "DW Spectrum",
+            "Dahua",
+            "Hikvision",
+            "Axis",
+            "DVR/NVR",
+            "IP-over-coax"
+          ]
+        },
+        {
+          "id": "alarm",
+          "title": "Intrusion and duress",
+          "items": [
+            "Honeywell Vista",
+            "Lynx / MTSI",
+            "LynxGuide",
+            "HUGs"
+          ]
+        },
+        {
+          "id": "intercom",
+          "title": "Intercoms",
+          "items": [
+            "Aiphone",
+            "Comelit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Networking and IT",
+      "groups": [
+        {
+          "id": "network",
+          "title": "Networking",
+          "items": [
+            "TCP/IP",
+            "DHCP",
+            "PoE",
+            "RS-485",
+            "RS-232"
+          ]
+        },
+        {
+          "id": "systems",
+          "title": "Systems and diagnostics",
+          "items": [
+            "Windows",
+            "Linux",
+            "macOS",
+            "SQL Server",
+            "PowerShell",
+            "Python",
+            "RDP",
+            "TeamViewer",
+            "AnyDesk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "title": "Electronics and field service",
+      "groups": [
+        {
+          "id": "service",
+          "title": "Field engineering",
+          "items": [
+            "Installation",
+            "Structured cabling",
+            "Commissioning",
+            "Troubleshooting",
+            "Repair",
+            "Remote diagnostics",
+            "Training",
+            "Medical electronics"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "bsuir",
+      "title": "Master of Engineering — Computer-Aided Design, Medical Electronics",
+      "institution": "Belarusian State University of Informatics and Radioelectronics (BSUIR)",
+      "start": "2005-08",
+      "end": "2010-06"
+    },
+    {
+      "id": "flatiron",
+      "title": "Software Engineering — Full-Stack Immersive",
+      "institution": "Flatiron School",
+      "start": "2019-10",
+      "end": "2020-02"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "google",
+      "year": "2026",
+      "title": "Google IT Support Professional Certificate",
+      "issuer": "Google / Coursera"
+    },
+    {
+      "id": "lynx",
+      "year": "2026",
+      "title": "Lynx Systems User Training Course",
+      "issuer": "MTSI"
+    },
+    {
+      "id": "parabit",
+      "year": "2025",
+      "title": "Access Control Certification (ACS Enterprise, door/exit hardware)",
+      "issuer": "Parabit Systems"
+    },
+    {
+      "id": "cooper",
+      "year": "2018",
+      "title": "Software QA: Test Automation",
+      "issuer": "Cooper Union"
+    },
+    {
+      "id": "qa-management",
+      "year": "2015",
+      "title": "Management Course for QA Engineers",
+      "issuer": "iTechArt QA Camp"
+    },
+    {
+      "id": "qa-training",
+      "year": "2014",
+      "title": "Software Testing & Quality Assurance",
+      "issuer": "iTechArt QA Lab"
+    }
+  ],
+  "languages": [
+    {
+      "id": "ru",
+      "name": "Russian",
+      "level": "Native"
+    },
+    {
+      "id": "be",
+      "name": "Belarusian",
+      "level": "Native"
+    },
+    {
+      "id": "en",
+      "name": "English",
+      "level": "Fluent / Professional"
+    },
+    {
+      "id": "es",
+      "name": "Spanish",
+      "level": "Elementary (A2)"
+    }
+  ]
+}
