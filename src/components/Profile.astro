@@ -1,0 +1,29 @@
+---
+import type { Resume } from '../data/resume';
+import { localUrl } from '../data/urls';
+import { ui } from '../data/ui';
+import SystemStatus from './SystemStatus.astro';
+interface Props { resume: Resume }
+const { resume } = Astro.props;
+const copy = ui[resume.locale];
+const tags = [resume.skills[1].groups[0].title, 'CCTV', 'OSDP', 'TCP/IP', 'PoE', 'Python'];
+---
+<section aria-labelledby="profile-name" id="profile">
+  <p class="terminal-line" aria-hidden="true"><span>pavel@beletsky.dev:~$</span> whoami</p>
+  <div class="hero">
+    <img class="avatar" src={localUrl('images/avatar.webp')} width="500" height="500" alt={copy.avatar} fetchpriority="high" />
+    <div class="profile-card">
+      <h1 id="profile-name">{resume.name}</h1>
+      <p class="headline"><span aria-hidden="true">›</span> {resume.headline}</p>
+      <p class="tagline">{resume.tagline}</p>
+      <p class="profile-meta"><span>{resume.location}</span><span>{resume.experienceLabel}</span></p>
+      <ul class="tags">{tags.map(tag => <li>{tag}</li>)}</ul>
+      <div class="profile-links">
+        <a href={resume.contact.github}>GitHub</a>
+        <a href={resume.contact.linkedin}>LinkedIn</a>
+        <a href={`mailto:${resume.contact.email}`}>{copy.email}</a>
+      </div>
+    </div>
+    <SystemStatus locale={resume.locale} />
+  </div>
+</section>

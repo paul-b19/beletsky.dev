@@ -1,0 +1,15 @@
+---
+import type { Locale } from '../data/resume';
+import { ui, statusKeys } from '../data/ui';
+interface Props { locale: Locale }
+const copy = ui[Astro.props.locale];
+---
+<aside class="status-panel" aria-label={copy.status}>
+  <h2 class="panel-title"><span aria-hidden="true">›</span> system.status</h2>
+  <dl>
+    {statusKeys.map((key, index) => (
+      <div><dt><span aria-hidden="true">✓</span> {key}</dt><dd>{copy.statusValues[index]}</dd></div>
+    ))}
+  </dl>
+  <p>{copy.statusNote}</p>
+</aside>

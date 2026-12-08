@@ -1,0 +1,43 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - base: '/'
+            origin: https://beletsky.dev
+            preview: 'false'
+          - base: /beletsky.dev
+            origin: https://paul-b19.github.io
+            preview: 'true'
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      SITE_ORIGIN: ${{ matrix.origin }}
+      SITE_BASE: ${{ matrix.base }}
+      SITE_PREVIEW: ${{ matrix.preview }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-${{ strategy.job-index }}
+          path: test-results/

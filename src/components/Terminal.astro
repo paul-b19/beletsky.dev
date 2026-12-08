@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../data/resume';
+import { ui } from '../data/ui';
+import { inputLimit } from '../scripts/commands';
+interface Props { locale: Locale }
+const copy = ui[Astro.props.locale];
+---
+<section id="terminal" class="terminal-dock" aria-label={copy.terminal} hidden>
+  <div class="terminal-inner">
+    <div id="command-output" class="command-output" role="region" aria-label={copy.output} tabindex="0"><div>{copy.tip}</div></div>
+    <div id="command-announcement" class="sr-only" role="status"></div>
+    <div id="command-suggestions" class="suggestions" hidden></div>
+    <form id="command-form">
+      <span class="prompt" aria-hidden="true">pavel@beletsky.dev:~$</span>
+      <label class="sr-only" for="command">{copy.input}</label>
+      <input id="command" maxlength={inputLimit} placeholder="help" spellcheck="false" autocomplete="off" autocapitalize="none" enterkeyhint="go" />
+      <button type="submit">{copy.run} <span aria-hidden="true">↵</span></button>
+    </form>
+  </div>
+</section>

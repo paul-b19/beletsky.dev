@@ -1,2 +1,47 @@
 # beletsky.dev
-Interactive bilingual terminal-style personal website and professional résumé.
+
+Pavel Beletsky’s bilingual résumé, built as static HTML with Astro and TypeScript. English is served at `/` and Spanish at `/es/`. Both pages use the approved JSON in `content/`; the interactive terminal runs entirely in the browser.
+
+## Local review
+
+Use Node 24 LTS and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+For a static build and a production-style local server:
+
+```sh
+SITE_PREVIEW=true npm run build
+npm run preview
+```
+
+Open the URL Astro prints. Use the language switch or enter `help` in the simulated terminal. Use the footer’s print control or the browser’s Print command to print the full résumé, including collapsed sections.
+
+## Checks
+
+```sh
+npm run check
+npm test
+npm run build
+npx playwright install --with-deps chromium
+npm run test:e2e
+```
+
+Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to a compatible installed Chromium if needed. Set `ASTRO_TELEMETRY_DISABLED=1` in sandboxed or CI environments.
+
+For the GitHub Pages project-path verification, keep these settings in the shell for both the build and the browser run:
+
+```sh
+export SITE_ORIGIN=https://paul-b19.github.io SITE_BASE=/beletsky.dev SITE_PREVIEW=true
+npm run build
+npm run test:e2e
+```
+
+The default production settings are `SITE_ORIGIN=https://beletsky.dev` and `SITE_BASE=/`. Set `SITE_PREVIEW=true` to add noindex metadata to a root preview. Project-path builds also emit noindex automatically.
+
+## Release
+
+The GitHub Pages workflow publishes a preview only when manually dispatched from `main`. It derives the project path from the repository name and uses the `github-pages` environment. Configure Pages to use GitHub Actions after owner approval. See [the deployment runbook](docs/DEPLOYMENT.md) for the separately approved custom-domain cutover. Confirm the source dates and public email before release.

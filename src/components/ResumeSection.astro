@@ -1,0 +1,17 @@
+---
+interface Props { path: string; title: string; subtitle?: string; expanded?: boolean; folder?: boolean }
+const { path, title, subtitle, expanded, folder = false } = Astro.props;
+const nested = path.includes('/');
+---
+<details id={path} data-path={path} class:list={['resume-section', { nested }]} open={expanded}>
+  <summary>
+    <span class="disclosure" aria-hidden="true">›</span>
+    {!nested && <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d={folder ? 'M3 6h7l2 2h9v12H3z' : 'M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8m-8 4h8'} /></svg>}
+    <span class="section-label">
+      {nested ? <h3>{title}</h3> : <h2>{title}</h2>}
+      {subtitle && <span class="section-subtitle">{subtitle}</span>}
+    </span>
+    {!nested && <span class="filename" aria-hidden="true">{path}{folder ? '/' : '.md'}</span>}
+  </summary>
+  <div class="section-content"><slot /></div>
+</details>

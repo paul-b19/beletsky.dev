@@ -1,0 +1,125 @@
+---
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import '../styles/global.css';
+import BootSequence from '../components/BootSequence.astro';
+import LanguageSwitch from '../components/LanguageSwitch.astro';
+import Profile from '../components/Profile.astro';
+import ResumeSection from '../components/ResumeSection.astro';
+import Terminal from '../components/Terminal.astro';
+import { localeUrl, localUrl, noindex } from '../data/urls';
+import { resumes, type Locale } from '../data/resume';
+import { ui } from '../data/ui';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const resume = resumes[locale];
+const copy = ui[locale];
+const title = `${resume.name} | ${copy.resume}`;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(localeUrl(locale));
+const image = absolute(localUrl('images/avatar.webp'));
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: resume.name,
+  url: canonical, image, jobTitle: resume.headline,
+  sameAs: [resume.contact.github, resume.contact.linkedin],
+};
+const month = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const date = (value: string) => month.format(new Date(`${value}-01T00:00:00Z`));
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#0b1214" />
+    <title>{title}</title>
+    <meta name="description" content={resume.summary} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" href={localUrl('favicon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={absolute(localeUrl('en'))} />
+    <link rel="alternate" hreflang="es" href={absolute(localeUrl('es'))} />
+    <link rel="alternate" hreflang="x-default" href={absolute(localeUrl('en'))} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={resume.summary} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={copy.avatar} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_ES'} />
+    <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{copy.skip}</a>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>beletsky.dev</span>
+        </div>
+        <LanguageSwitch locale={locale} />
+      </header>
+      <BootSequence locale={locale} />
+      <main id="main" tabindex="-1">
+        <Profile resume={resume} />
+        <div class="resume">
+          <p class="terminal-line" aria-hidden="true"><span>pavel@beletsky.dev:~$</span> ls</p>
+          <ResumeSection path="about" title={copy.summary} expanded>
+            <p>{resume.summary}</p>
+          </ResumeSection>
+          <div class="section-grid">
+            <ResumeSection path="experience" title={copy.experience} folder>
+              {resume.experience.map(job => (
+                <ResumeSection path={`experience/${job.id}`} title={job.company} subtitle={job.role}>
+                  <p class="meta">
+                    <time datetime={job.start}>{date(job.start)}</time> – {job.end ? <time datetime={job.end}>{date(job.end)}</time> : copy.present}
+                    {' · '}{job.location}{job.kind === 'training' && ` · ${copy.training}`}
+                  </p>
+                  <ul>{job.achievements.map(item => <li>{item}</li>)}</ul>
+                  {job.url && <a href={job.url}>{copy.company} · {job.company}</a>}
+                </ResumeSection>
+              ))}
+            </ResumeSection>
+            <ResumeSection path="skills" title={copy.skills} folder>
+              {resume.skills.map(skill => (
+                <ResumeSection path={`skills/${skill.id}`} title={skill.title}>
+                  <dl class="entries">{skill.groups.map(group => (
+                    <div><dt>{group.title}</dt><dd>{group.items.join(' · ')}</dd></div>
+                  ))}</dl>
+                </ResumeSection>
+              ))}
+            </ResumeSection>
+            <ResumeSection path="education" title={copy.education} folder>
+              <dl class="entries">{resume.education.map(item => (
+                <div><dt>{item.title}</dt><dd>{item.institution}</dd>
+                  <dd><time datetime={item.start}>{date(item.start)}</time> – <time datetime={item.end}>{date(item.end)}</time></dd></div>
+              ))}</dl>
+            </ResumeSection>
+            <ResumeSection path="certifications" title={copy.certifications} folder>
+              <dl class="entries">{resume.certifications.map(item => (
+                <div><dt>{item.title}</dt><dd>{item.issuer} · <time datetime={item.year}>{item.year}</time></dd></div>
+              ))}</dl>
+            </ResumeSection>
+            <ResumeSection path="languages" title={copy.languages}>
+              <dl class="entries">{resume.languages.map(item => <div><dt>{item.name}</dt><dd>{item.level}</dd></div>)}</dl>
+            </ResumeSection>
+            <ResumeSection path="contact" title={copy.contact}>
+              <ul class="contact-list">
+                <li><a href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a></li>
+                <li><a href={resume.contact.github}>GitHub</a></li>
+                <li><a href={resume.contact.linkedin}>LinkedIn</a></li>
+              </ul>
+            </ResumeSection>
+          </div>
+        </div>
+      </main>
+      <footer><button type="button" id="print-resume" hidden>{copy.print}</button></footer>
+    </div>
+    <Terminal locale={locale} />
+    <script>
+      import { initializeTerminal } from '../scripts/terminal';
+      initializeTerminal();
+    </script>
+  </body>
+</html>
