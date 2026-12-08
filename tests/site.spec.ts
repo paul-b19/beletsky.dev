@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readdir, readFile } from 'node:fs/promises';
+import { experienceYears } from '../src/data/experience';
 
 const detail = (page: Page, path: string) => page.locator(`[data-path="${path}"]`);
 const command = (page: Page) => page.locator('#command');
@@ -39,7 +40,7 @@ test('switches languages through the terminal and preserves the active path', as
   await expect(detail(page, 'skills/software')).toHaveAttribute('open', '');
   await page.getByRole('link', { name: 'Español' }).click();
   await expect(page).toHaveURL(/\/es\/#skills\/software$/);
-  await expect(page.locator('#boot')).toHaveAttribute('data-mode', 'language');
+  await expect(page.locator('#boot[data-mode=language]')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Ingeniería de software' })).toBeVisible();
   await send(page, 'idioma en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -50,6 +51,65 @@ test('switches languages through the terminal and preserves the active path', as
   await expect(page.getByRole('main')).toBeFocused();
 });
 
+test('replays boot on normal and cache-bypassing refresh, including an open section', async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./');
+  const boot = page.locator('#boot');
+  const skip = page.getByRole('button', { name: 'Skip boot' });
+  await expect(boot).toBeVisible();
+  await skip.click();
+  await expect(boot).toBeHidden();
+
+  await page.reload();
+  await expect(boot).toBeVisible();
+  await skip.click();
+
+  await send(page, 'open experience/nyss');
+  await expect(page).toHaveURL(/#experience\/nyss$/);
+  await expect(boot).toBeHidden();
+  await page.reload();
+  await expect(boot).toBeVisible();
+  await skip.click();
+  await expect(detail(page, 'experience/nyss').locator('li').first()).toBeVisible();
+
+  const session = await context.newCDPSession(page);
+  await Promise.all([
+    page.waitForEvent('load'),
+    session.send('Page.reload', { ignoreCache: true }),
+  ]);
+  await expect(boot).toBeVisible();
+  await skip.click();
+  await expect(detail(page, 'experience/nyss').locator('li').first()).toBeVisible();
+  await send(page, 'close experience');
+  await expect(boot).toBeHidden();
+  await send(page, 'help');
+  await expect(boot).toBeHidden();
+  await send(page, 'reboot');
+  await expect(boot).toBeVisible();
+});
+
+for (const scenario of [
+  { route: './', hint: 'Unsupported command. Type help for available commands.', invalid: 'Invalid arguments or path.' },
+  { route: './es/', hint: 'Comando no compatible. Escribe help para ver los comandos disponibles.', invalid: 'Argumentos o ruta no válidos.' },
+]) {
+  test(`reports distinct unsupported-command jokes and keeps argument errors at ${scenario.route}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(scenario.route);
+    const output = page.locator('#command-output');
+    const lastJoke = output.locator('div').nth(-2);
+    await send(page, 'xyzzy');
+    await expect(output.locator('div').last()).toHaveText(scenario.hint);
+    const firstJoke = await lastJoke.innerText();
+    expect(firstJoke).not.toBe('$ xyzzy');
+    await send(page, 'xyzzy');
+    await expect(output.getByText(scenario.hint, { exact: true })).toHaveCount(2);
+    await expect(lastJoke).not.toHaveText(firstJoke);
+    await send(page, 'open missing-path');
+    await expect(output.locator('div').last()).toContainText(scenario.invalid);
+    await expect(output.getByText(scenario.hint, { exact: true })).toHaveCount(2);
+  });
+}
+
 test('uses reversible history, completion, text output, and bounded reboot state', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
@@ -57,7 +117,7 @@ test('uses reversible history, completion, text output, and bounded reboot state
   await send(page, 'coffee --refill');
   await send(page, '<img src=x onerror=alert(1)>');
   await expect(page.locator('#command-output img')).toHaveCount(0);
-  await expect(page.locator('#command-output')).toContainText('Unknown command');
+  await expect(page.locator('#command-output')).toContainText('Unsupported command');
   await command(page).fill('open exp');
   await command(page).press('Tab');
   await expect(page.locator('#command-suggestions')).toContainText('experience/nyss');
@@ -102,7 +162,20 @@ for (const route of ['./', './es/']) {
     page.on('console', message => { if (message.type() === 'error') problems.push(message.text()); });
     page.on('response', response => { if (response.status() >= 400) problems.push(response.url()); });
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(() => {
+      let calls = 0;
+      window.print = () => document.documentElement.setAttribute('data-print-count', String(++calls));
+    });
     await page.goto(route);
+    const spanish = route.includes('es');
+    const resumeLabel = spanish ? 'Currículum' : 'Resume';
+    await expect(page).toHaveTitle(`Pavel Beletsky | ${resumeLabel}`);
+    const profileLinks = page.locator('.profile-links');
+    await expect(profileLinks.locator('a, button')).toHaveText(['LinkedIn', spanish ? 'Correo' : 'Email', 'GitHub', resumeLabel]);
+    await profileLinks.getByRole('button', { name: resumeLabel }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-print-count', '1');
+    await page.locator('#print-resume').click();
+    await expect(page.locator('html')).toHaveAttribute('data-print-count', '2');
     await expect(page.locator('.avatar')).toHaveJSProperty('complete', true);
     expect(await page.locator('.avatar').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(500);
     expect(await page.locator('link[rel=canonical]').getAttribute('href')).toBe(
@@ -130,10 +203,52 @@ for (const route of ['./', './es/']) {
   });
 }
 
+for (const route of ['./', './es/']) {
+  test(`keeps experience current in the summary, status, terminal, metadata, and print at ${route}`, async ({ page }) => {
+    const spanish = route.includes('es');
+    const hero = spanish ? 'Ingeniería desde 2010' : 'Engineering since 2010';
+    const summary = page.locator('[data-summary-template]');
+    const status = page.locator('[data-status-experience]');
+    await page.clock.setFixedTime(new Date('2027-12-31T23:59:59Z'));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(route);
+    await expect(page.locator('.profile-meta')).toContainText(hero);
+
+    async function expectExperience(years: number) {
+      const value = spanish ? `más de ${years} años` : `${years}+ years`;
+      await expect(summary).toContainText(value);
+      await expect(status).toHaveText(value);
+      const description = await summary.innerText();
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);
+      await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
+      return value;
+    }
+
+    const initial = await expectExperience(16);
+    await send(page, spanish ? 'estado' : 'status');
+    await expect(page.locator('#command-announcement')).toContainText(`experience: ${initial}`);
+
+    await page.clock.setFixedTime(new Date('2028-01-01T00:00:00Z'));
+    await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+    await expectExperience(17);
+
+    await page.clock.setFixedTime(new Date('2029-01-01T00:00:00Z'));
+    await page.emulateMedia({ media: 'print' });
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    const printed = await expectExperience(18);
+    await expect(summary).toBeVisible();
+    await expect(summary).toContainText(printed);
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  });
+}
+
 test('works without JavaScript including direct nested fragments and language links', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto('./es/#experience/nyss');
+  const years = experienceYears();
+  await expect(page.locator('[data-summary-template]')).toContainText(`más de ${years} años`);
+  await expect(page.locator('[data-status-experience]')).toHaveText(`más de ${years} años`);
   const nyss = detail(page, 'experience/nyss');
   await expect(nyss.locator('li').first()).toBeVisible();
   await expect(page.locator('#terminal')).toBeHidden();

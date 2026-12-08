@@ -15,8 +15,12 @@ describe('command grammar', () => {
     expect(parseCommand(input, paths)).toEqual({ kind: 'ordinary', verb, argument });
   });
 
-  it.each(['open', 'open experience/nope', 'ls /', 'lang fr', 'lang en es', 'clear all', 'x'.repeat(257), '<script>', 'cat /etc/passwd'])('rejects %s', input => {
+  it.each(['open', 'open experience/nope', 'ls /', 'lang fr', 'lang en es', 'clear all', 'x'.repeat(257), 'cat /etc/passwd'])('rejects %s', input => {
     expect(parseCommand(input, paths).kind).toBe('invalid');
+  });
+
+  it.each(['xyzzy', '<script>'])('identifies an unsupported verb in %s', input => {
+    expect(parseCommand(input, paths).kind).toBe('unsupported');
   });
 
   it('distinguishes empty input, eggs and unknown sudo commands', () => {

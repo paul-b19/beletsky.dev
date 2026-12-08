@@ -13,6 +13,7 @@ export function createBoot(locale: Locale) {
   const terminal = document.querySelector<HTMLElement>('#terminal')!;
   const copy = ui[locale];
   let timers: number[] = [];
+  let target: HTMLElement | undefined;
 
   function finish() {
     if (boot.hidden) return;
@@ -24,11 +25,14 @@ export function createBoot(locale: Locale) {
     main.classList.add('revealed');
     announcement.textContent = copy.bootDone;
     if (restoreFocus) main.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
+    target = undefined;
   }
 
-  function start(switching = false) {
+  function start(switching = false, fragmentTarget?: HTMLElement) {
     finish();
     if (reducedMotion()) return;
+    target = fragmentTarget;
     lines.replaceChildren();
     progress.value = 0;
     boot.dataset.mode = switching ? 'language' : 'initial';

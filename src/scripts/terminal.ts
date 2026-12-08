@@ -1,4 +1,5 @@
-import { ui, statusKeys } from '../data/ui';
+import { ui, statusEntries } from '../data/ui';
+import { experienceYears } from '../data/experience';
 import type { Locale } from '../data/resume';
 import { createBoot } from './boot';
 import { completions, help, listPaths, parseCommand } from './commands';
@@ -21,6 +22,7 @@ export function initializeTerminal() {
   let pending: { text: string; timer: number; draft: string } | undefined;
   let printState: boolean[] | undefined;
   let restoringNavigation = false;
+  let lastUnsupportedJoke = -1;
 
   function publish(lines: string[], spoken = lines.join(' ')) {
     outputLines = appendBounded(outputLines, lines, 100);
@@ -77,14 +79,21 @@ export function initializeTerminal() {
     if (echo) history.add(text);
     const respond = (lines: string[]) => publish(echo ? [`$ ${text}`, ...lines] : lines, lines.join(' '));
     if (command.kind === 'egg') return respond([copy.eggs[command.index]]);
-    if (command.kind !== 'ordinary') return respond([command.kind === 'denied' ? copy.denied : copy.unknown]);
+    if (command.kind === 'unsupported') {
+      const jokes = copy.unsupportedJokes;
+      let index = Math.floor(Math.random() * (jokes.length - Number(lastUnsupportedJoke >= 0)));
+      if (lastUnsupportedJoke >= 0 && index >= lastUnsupportedJoke) index++;
+      lastUnsupportedJoke = index;
+      return respond([jokes[index], copy.unsupported]);
+    }
+    if (command.kind !== 'ordinary') return respond([command.kind === 'denied' ? copy.denied : copy.invalid]);
 
     const { verb, argument = '' } = command;
     switch (verb) {
       case 'help':
         return respond([help]);
       case 'status':
-        return respond(statusKeys.map((key, index) => `${key}: ${copy.statusValues[index]}`));
+        return respond(statusEntries(locale, experienceYears()).map(([key, value]) => `${key}: ${value}`));
       case 'whoami':
         document.querySelector('#profile')?.scrollIntoView({ block: 'start' });
         return respond([document.querySelector('h1')?.textContent ?? '']);
@@ -124,7 +133,6 @@ export function initializeTerminal() {
         const link = document.querySelector<HTMLAnchorElement>(`[data-command="lang ${argument}"]`)!;
         const destination = new URL(link.href);
         destination.hash = location.hash;
-        writeStorage('resume-locale', argument);
         writeStorage('resume-language-boot', `${argument}:${Date.now()}`);
         respond([copy.switching]);
         location.assign(destination);
@@ -229,9 +237,10 @@ export function initializeTerminal() {
   restoreHash();
   window.history.replaceState(recordSections(), '');
 
-  const printButton = document.querySelector<HTMLButtonElement>('#print-resume')!;
-  printButton.hidden = false;
-  printButton.addEventListener('click', () => window.print());
+  document.querySelectorAll<HTMLButtonElement>('[data-print-resume]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  });
   window.addEventListener('beforeprint', () => {
     if (printState) return;
     boot.finish();
@@ -255,6 +264,5 @@ export function initializeTerminal() {
   writeStorage('resume-language-boot', null);
   const [target, time] = marker?.split(':') ?? [];
   const switching = target === locale && Date.now() - Number(time) < 10_000;
-  // Direct fragment navigation gets immediate access to the target; language changes still boot.
-  if (switching || !location.hash) boot.start(switching);
+  boot.start(switching, sections.get(hashPath()));
 }

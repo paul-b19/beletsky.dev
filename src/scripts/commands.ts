@@ -12,7 +12,7 @@ export const inputLimit = 256;
 export type Command =
   | { kind: 'ordinary'; verb: Verb; argument?: string }
   | { kind: 'egg'; index: number }
-  | { kind: 'empty' | 'invalid' | 'denied' };
+  | { kind: 'empty' | 'invalid' | 'unsupported' | 'denied' };
 const normalize = (value: string) => value.trim().toLowerCase().replace(/\s+/g, ' ');
 const canonical = (value: string) => aliases.get(value) ?? verbs.find(verb => verb === value);
 
@@ -25,7 +25,8 @@ export function parseCommand(input: string, paths: readonly string[]): Command {
   const [word, argument, extra] = normalized.split(' ');
   if (word === 'sudo') return { kind: 'denied' };
   const verb = canonical(word);
-  if (!verb || extra) return { kind: 'invalid' };
+  if (!verb) return { kind: 'unsupported' };
+  if (extra) return { kind: 'invalid' };
   if (verb === 'lang' && argument !== 'en' && argument !== 'es') return { kind: 'invalid' };
   if (pathVerbs.has(verb)) {
     if (argument ? !paths.includes(argument) : verb !== 'ls' && verb !== 'tree') return { kind: 'invalid' };

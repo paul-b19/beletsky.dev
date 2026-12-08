@@ -12,8 +12,8 @@ export const resumeSchema = z.object({
   headline: label,
   tagline: label,
   location: label,
-  experienceLabel: label,
-  summary: label,
+  engineeringSince: label,
+  summary: label.includes('{years}'),
   contact: z.object({ email: z.email(), github: web, linkedin: web }),
   experience: z.array(z.object({
     id, company: label, start: date, end: date.nullable(), location: label,

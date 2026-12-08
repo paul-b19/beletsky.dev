@@ -1,6 +1,6 @@
 # beletsky.dev
 
-Pavel Beletsky’s bilingual résumé, built as static HTML with Astro and TypeScript. English is served at `/` and Spanish at `/es/`. Both pages use the approved JSON in `content/`; the interactive terminal runs entirely in the browser.
+Pavel Beletsky’s bilingual resume, built as static HTML with Astro and TypeScript. English is served at `/` and Spanish at `/es/`. Both pages use the approved JSON in `content/`; the interactive terminal runs entirely in the browser. The experience total uses a baseline of 15 years in 2026. Static HTML contains the build-year value, and the browser updates it for the current UTC year.
 
 ## Local review
 
@@ -18,7 +18,7 @@ SITE_PREVIEW=true npm run build
 npm run preview
 ```
 
-Open the URL Astro prints. Use the language switch or enter `help` in the simulated terminal. Use the footer’s print control or the browser’s Print command to print the full résumé, including collapsed sections.
+Open the URL Astro prints. Use the language switch or enter `help` in the simulated terminal. Boot runs on page load, refresh, language switch, and `reboot`. Skip Boot ends the current sequence, and reduced-motion mode shows the content immediately. Use the profile’s Resume control, the footer’s print control, or the browser’s Print command to print the full resume, including collapsed sections.
 
 ## Checks
 
@@ -44,4 +44,4 @@ The default production settings are `SITE_ORIGIN=https://beletsky.dev` and `SITE
 
 ## Release
 
-The GitHub Pages workflow publishes a preview only when manually dispatched from `main`. It derives the project path from the repository name and uses the `github-pages` environment. Configure Pages to use GitHub Actions after owner approval. See [the deployment runbook](docs/DEPLOYMENT.md) for the separately approved custom-domain cutover. Confirm the source dates and public email before release.
+The GitHub Pages workflow publishes a preview only when manually dispatched from `main`. It derives the project path from the repository name and uses the `github-pages` environment. Configure Pages to use GitHub Actions after owner approval. See [the deployment runbook](docs/DEPLOYMENT.md) for the separately approved custom-domain cutover. Production hosting is configured separately.

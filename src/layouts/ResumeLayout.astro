@@ -11,9 +11,12 @@ import Terminal from '../components/Terminal.astro';
 import { localeUrl, localUrl, noindex } from '../data/urls';
 import { resumes, type Locale } from '../data/resume';
 import { ui } from '../data/ui';
+import { experienceYears, formatExperienceSummary } from '../data/experience';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const resume = resumes[locale];
+const years = experienceYears();
+const summary = formatExperienceSummary(resume.summary, years);
 const copy = ui[locale];
 const title = `${resume.name} | ${copy.resume}`;
 const absolute = (path: string) => new URL(path, Astro.site).href;
@@ -34,7 +37,7 @@ const date = (value: string) => month.format(new Date(`${value}-01T00:00:00Z`));
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#0b1214" />
     <title>{title}</title>
-    <meta name="description" content={resume.summary} />
+    <meta name="description" content={summary} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" href={localUrl('favicon.svg')} type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
@@ -43,7 +46,7 @@ const date = (value: string) => month.format(new Date(`${value}-01T00:00:00Z`));
     <link rel="alternate" hreflang="x-default" href={absolute(localeUrl('en'))} />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={resume.summary} />
+    <meta property="og:description" content={summary} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta property="og:image:alt" content={copy.avatar} />
@@ -62,11 +65,11 @@ const date = (value: string) => month.format(new Date(`${value}-01T00:00:00Z`));
       </header>
       <BootSequence locale={locale} />
       <main id="main" tabindex="-1">
-        <Profile resume={resume} />
+        <Profile resume={resume} years={years} />
         <div class="resume">
           <p class="terminal-line" aria-hidden="true"><span>pavel@beletsky.dev:~$</span> ls</p>
           <ResumeSection path="about" title={copy.summary} expanded>
-            <p>{resume.summary}</p>
+            <p data-summary-template={resume.summary}>{summary}</p>
           </ResumeSection>
           <div class="section-grid">
             <ResumeSection path="experience" title={copy.experience} folder>
@@ -102,7 +105,7 @@ const date = (value: string) => month.format(new Date(`${value}-01T00:00:00Z`));
               ))}</dl>
             </ResumeSection>
             <ResumeSection path="languages" title={copy.languages}>
-              <dl class="entries">{resume.languages.map(item => <div><dt>{item.name}</dt><dd>{item.level}</dd></div>)}</dl>
+              <dl class="entries language-entries">{resume.languages.map(item => <div><dt>{item.name}</dt><dd><span aria-hidden="true">—</span> {item.level}</dd></div>)}</dl>
             </ResumeSection>
             <ResumeSection path="contact" title={copy.contact}>
               <ul class="contact-list">
@@ -114,11 +117,13 @@ const date = (value: string) => month.format(new Date(`${value}-01T00:00:00Z`));
           </div>
         </div>
       </main>
-      <footer><button type="button" id="print-resume" hidden>{copy.print}</button></footer>
+      <footer><button type="button" id="print-resume" data-print-resume hidden>{copy.print}</button></footer>
     </div>
     <Terminal locale={locale} />
     <script>
       import { initializeTerminal } from '../scripts/terminal';
+      import { initializeExperience } from '../scripts/experience';
+      initializeExperience();
       initializeTerminal();
     </script>
   </body>
