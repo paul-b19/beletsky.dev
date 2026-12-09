@@ -4,8 +4,8 @@
   "headline": "Software · Security · Electronics Engineer",
   "tagline": "Bridging software and the physical world.",
   "location": "New York, USA",
-  "experienceLabel": "15+ years of combined experience",
-  "summary": "Electronics engineer (M.Eng., Medical Electronics) with 15+ years of combined experience across field-service engineering, physical security systems and software development. I combine hands-on engineering and IT/network troubleshooting with back-end development, API integration, and automation. My experience includes complex system migrations, performance optimization, remote diagnostics and technical mentoring.",
+  "engineeringSince": "Engineering since 2010",
+  "summary": "Electronics engineer (M.Eng., Medical Electronics) with {years}+ years of combined experience across field-service engineering, physical security systems and software development. I combine hands-on engineering and IT/network troubleshooting with back-end development, API integration, and automation. My experience includes complex system migrations, performance optimization, remote diagnostics and technical mentoring.",
   "contact": {
     "email": "pavel.beletsky@gmail.com",
     "github": "https://github.com/paul-b19",
@@ -68,7 +68,7 @@
       "start": "2020-07",
       "end": "2021-04",
       "location": "Chicago, IL (Remote)",
-      "url": "https://joinspotter.com",
+      "url": "https://spotter.ai/",
       "role": "Back-End Developer",
       "kind": "employment",
       "achievements": [
@@ -387,7 +387,7 @@
     {
       "id": "es",
       "name": "Spanish",
-      "level": "Elementary (A2)"
+      "level": "B1 (Intermediate)"
     }
   ]
 }

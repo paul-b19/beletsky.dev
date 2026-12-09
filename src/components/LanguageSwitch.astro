@@ -1,0 +1,11 @@
+---
+import { localeUrl } from '../data/urls';
+import { ui } from '../data/ui';
+import type { Locale } from '../data/resume';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<nav class="language-switch" aria-label={ui[locale].language}>
+  <a href={localeUrl('en')} hreflang="en" lang="en" aria-label="EN · English" aria-current={locale === 'en' ? 'page' : undefined} data-command="lang en">EN</a>
+  <a href={localeUrl('es')} hreflang="es" lang="es" aria-label="ES · Español" aria-current={locale === 'es' ? 'page' : undefined} data-command="lang es">ES</a>
+</nav>

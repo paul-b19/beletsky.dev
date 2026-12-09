@@ -1,0 +1,15 @@
+---
+import type { Locale } from '../data/resume';
+import { ui } from '../data/ui';
+interface Props { locale: Locale }
+const copy = ui[Astro.props.locale];
+---
+<section id="boot" class="boot" hidden aria-label={copy.boot}>
+  <div class="boot-top">
+    <strong><span aria-hidden="true">› </span>{copy.boot}</strong>
+    <button type="button" id="skip-boot">{copy.skipBoot}</button>
+  </div>
+  <progress id="boot-progress" max={copy.bootLines.length} value="0" aria-label={copy.boot}></progress>
+  <ul id="boot-lines" aria-hidden="true"></ul>
+</section>
+<p id="boot-announcement" class="sr-only" role="status"></p>

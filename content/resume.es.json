@@ -4,8 +4,8 @@
   "headline": "Ingeniero de Software · Seguridad · Electrónica",
   "tagline": "Conectando el software con el mundo físico.",
   "location": "Nueva York, EE. UU.",
-  "experienceLabel": "Más de 15 años de experiencia combinada",
-  "summary": "Ingeniero en electrónica (Máster en Ingeniería, Electrónica Médica) con más de 15 años de experiencia combinada en servicio técnico de campo, sistemas de seguridad física y desarrollo de software. Combino la ingeniería práctica y el diagnóstico de TI y redes con el desarrollo back-end, la integración de API y la automatización. Mi experiencia incluye migraciones de sistemas complejos, optimización del rendimiento, diagnóstico remoto y mentoría técnica.",
+  "engineeringSince": "Ingeniería desde 2010",
+  "summary": "Ingeniero en electrónica (Máster en Ingeniería, Electrónica Médica) con más de {years} años de experiencia combinada en servicio técnico de campo, sistemas de seguridad física y desarrollo de software. Combino la ingeniería práctica y el diagnóstico de TI y redes con el desarrollo back-end, la integración de API y la automatización. Mi experiencia incluye migraciones de sistemas complejos, optimización del rendimiento, diagnóstico remoto y mentoría técnica.",
   "contact": {
     "email": "pavel.beletsky@gmail.com",
     "github": "https://github.com/paul-b19",
@@ -68,7 +68,7 @@
       "start": "2020-07",
       "end": "2021-04",
       "location": "Chicago, IL (Remoto)",
-      "url": "https://joinspotter.com",
+      "url": "https://spotter.ai/",
       "role": "Desarrollador Back-End",
       "kind": "employment",
       "achievements": [
@@ -101,7 +101,7 @@
       "role": "Ingeniero de Servicio Técnico de Campo / Diagnóstico",
       "kind": "employment",
       "achievements": [
-        "Diseñé e instalé dispositivos de monitoreo de circuitos de seguridad para más de 100 controladores de ascensores, reduciendo los costos de mantenimiento un 20 % en un año.",
+        "Diseñé e instalé dispositivos de monitoreo de circuitos de seguridad para más de 100 controladores antiguos de ascensores, reduciendo los costos de mantenimiento un 20 % en un año.",
         "Actualicé manuales con el equipo de soporte y capacité a siete mecánicos junior."
       ]
     },
@@ -387,7 +387,7 @@
     {
       "id": "es",
       "name": "Español",
-      "level": "Básico (A2)"
+      "level": "B1 (Intermedio)"
     }
   ]
 }

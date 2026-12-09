@@ -1,14 +1,26 @@
-# Deployment runbook — human approval required
-1. Confirm GitHub owner (source CV links to paul-b19) and whether paul-b19.github.io is already in use. Prefer a new public project repository `beletsky-v1` to avoid overwriting old site. Public repositories and Pages content are public: only sanitized files. Do not upload original PDFs. Do not reuse or delete existing repo.
-2. Set up GitHub Pages source to GitHub Actions in new repo. Use official Astro deployment guidance and current supported action versions, least permissions (contents read, pages write, id-token write for deploy), concurrency and github-pages environment. CI on PR; preview deploy on explicit workflow_dispatch or approved main branch. Preview URL expected https://paul-b19.github.io/beletsky-v1/ if owner/name confirmed. Build with project base `/beletsky-v1` and preview origin; ensure both locale routes and links work. Do not set custom domain yet.
-3. Owner checks preview, content, mobile, accessibility, and print. Back up old host and DNS records; verify authoritative DNS is Squarespace, not merely registrar. Confirm old hosting remains available for rollback. Verify domain ownership in GitHub account Settings > Pages by adding the exact TXT challenge GitHub supplies in Squarespace DNS; keep record. This does not require changing live web routing.
-4. At separately approved cutover: build for production origin https://beletsky.dev with root base `/` and remove preview noindex. Set repository Pages custom domain to beletsky.dev; coordinate DNS changes immediately, since setting custom domain may redirect preview and cause temporary interruption. In Squarespace domain dashboard > DNS settings, replace only conflicting web A/AAAA/ALIAS and www CNAME records; preserve unrelated MX/TXT records and mail settings. Use current GitHub documentation to confirm values; documented apex A records: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. www CNAME to paul-b19.github.io (if confirmed owner), not repository path. Do not use wildcard records. Optional IPv6 only per current GitHub docs. For Actions deployments CNAME file is ignored; configure domain in Pages settings. No domain transfer needed.
-5. Verify DNS, GitHub Pages status, certificate and both apex/www, HTTP-to-HTTPS and canonical redirect. Enable Enforce HTTPS once available. .dev requires HTTPS in modern browsers; allow for potential temporary downtime during DNS/cert transition. Check both locales and assets on live domain. Only retire old hosting after successful validation and rollback window.
-6. Rollback: restore saved old web DNS records and old hosting config; remove new custom domain setting as appropriate, redeploy preview configuration; DNS caches may delay recovery. Keep domain verification TXT and unrelated mail records. No guarantees of zero downtime.
+# GitHub Pages production runbook
 
-Official references:
-- https://docs.astro.build/en/guides/deploy/github/
-- https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
-- https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages
-- https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https
-- https://support.squarespace.com/hc/en-us/articles/215744668-Point-a-Squarespace-domain-to-another-site
+## Before enabling Pages
+
+1. Review the workflow hardening on the feature branch, then make `paul-b19/beletsky.dev` public after owner approval. Free GitHub Pages uses a public repository. Confirm the repository's default Actions token is read-only and keep write tokens and secrets unavailable to fork pull requests.
+2. Protect `main` before merging the approved implementation. Require pull requests and passing CI checks, and block force pushes and branch deletion.
+3. In repository **Settings → Pages**, select **GitHub Actions** as the publishing source. In **Settings → Environments → github-pages**, restrict deployments to the exact branch `main` and leave tags ineligible. Verify these restrictions before any dispatch. For a solo repository, the owner controls the initial deployment through manual dispatch.
+4. Back up current DNS records and hosting settings. Confirm the authoritative DNS provider and keep the current host available for rollback. Verify domain ownership in the owner's GitHub account under **Settings → Pages** using the exact TXT record GitHub provides. Keep that record in place.
+
+## Approved production cutover
+
+1. Coordinate the Pages custom domain and DNS cutover. Set the custom domain to `beletsky.dev` in repository Pages settings. Apply the current GitHub Pages DNS records at the authoritative provider and preserve unrelated records, including mail and domain verification. Keep the existing host available until verification is complete.
+2. From **Actions → Deploy beletsky.dev → Run workflow**, select `main` and dispatch only after production approval. The workflow uses Node 24 and `npm ci`. It runs Astro checks, unit tests, the production build and Playwright checks before uploading `dist/`. The build uses `SITE_ORIGIN=https://beletsky.dev`, `SITE_BASE=/` and `SITE_PREVIEW=false`.
+3. Check the deployment status, DNS, and certificate. Enable **Enforce HTTPS** when available. Verify the intended apex and `www` behavior, both locale routes, asset and font loads, canonical URLs, hreflang, sitemap and robots.txt. Confirm production pages are indexable. Retire the old host only after verification and the rollback window.
+
+The workflow permits one production deployment at a time. Only the deployment job has `pages: write` and `id-token: write`. GitHub supplies the job token and OIDC identity. No personal access token or external hosting credential is required. Automatic deployment is a separate decision.
+
+## Rollback
+
+Restore the prior web DNS records and old hosting configuration if a cutover fails. Adjust the Pages custom-domain setting as needed, retain the verification TXT and mail records, and allow for DNS caching. For an application regression after cutover, revert the regression on `main` through the usual review process and manually dispatch the known-good build.
+
+- [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+- [Deployment environments and branch restrictions](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
+- [Managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+- [Verifying the domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)
+- [Enforcing HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
