@@ -4,11 +4,12 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   verify:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -25,19 +26,27 @@ jobs:
       SITE_BASE: ${{ matrix.base }}
       SITE_PREVIEW: ${{ matrix.preview }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          cache: npm
+          package-manager-cache: false
       - run: npm ci
       - run: npm run check
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
-        if: failure()
+      - id: browser-tests
+        run: npm run test:e2e
+      - name: Upload failed Playwright traces
+        if: >-
+          ${{ failure() && steps.browser-tests.outcome == 'failure' &&
+              (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-${{ strategy.job-index }}
-          path: test-results/
+          name: playwright-traces-${{ strategy.job-index }}
+          path: test-results/**/trace.zip
+          if-no-files-found: ignore
+          retention-days: 7

@@ -32,7 +32,7 @@ npm run test:e2e
 
 Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to a compatible installed Chromium if needed. Set `ASTRO_TELEMETRY_DISABLED=1` in sandboxed or CI environments.
 
-For the GitHub Pages project-path verification, keep these settings in the shell for both the build and the browser run:
+CI also checks project-path compatibility. To reproduce that check, keep these settings in the shell for both the build and browser tests:
 
 ```sh
 export SITE_ORIGIN=https://paul-b19.github.io SITE_BASE=/beletsky.dev SITE_PREVIEW=true
@@ -44,4 +44,4 @@ The default production settings are `SITE_ORIGIN=https://beletsky.dev` and `SITE
 
 ## Release
 
-The GitHub Pages workflow publishes a preview only when manually dispatched from `main`. It derives the project path from the repository name and uses the `github-pages` environment. Configure Pages to use GitHub Actions after owner approval. See [the deployment runbook](docs/DEPLOYMENT.md) for the separately approved custom-domain cutover. Production hosting is configured separately.
+The `Deploy beletsky.dev` workflow runs only when manually dispatched from `main` in `paul-b19/beletsky.dev`. It uses Node 24 and `npm ci`, runs Astro checks and both test suites, then publishes the verified `dist/` through the `github-pages` environment. The production build uses `https://beletsky.dev`, base `/`, and preview mode disabled. See the [deployment runbook](docs/DEPLOYMENT.md) for the GitHub settings and cutover steps required before the first dispatch.
